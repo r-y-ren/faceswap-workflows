@@ -1,5 +1,12 @@
 # ComfyUI 人脸替换（Face Swap）工作流部署说明
 
+> **English Quick Start**: This repository provides **3 progressive ComfyUI face-swap workflows** built on **ReActor + Impact Pack (`FaceDetailer`)**.
+> - `workflows/swap face_0.json` — Basic: `ReActorFaceSwap` + `FaceDetailer`
+> - `workflows/swap face_1.json` — Intermediate: adds LoRA stylization + ControlNet (Tile)
+> - `workflows/swap face_2.json` — Full: adds `UltimateSDUpscale` high-res upscaling
+>
+> Drag any JSON into ComfyUI, install the missing custom nodes via ComfyUI Manager, and follow the full [中文部署说明](#工作流简介-introduction) below for model downloads.
+
 ## 工作流简介 (Introduction)
 
 本仓库包含 3 个基于 **ReActor + Impact Pack** 的人脸替换（Face Swap）工作流，核心流程为：加载「目标底图」与「面部源图」→ `ReActorFaceSwap` 完成换脸 → `FaceDetailer` 对面部进行局部重绘修复，以提升细节真实感。三份 JSON 由简到繁依次递进（所需时间和配置也逐步上升，但是效果提升并不是很大，取决个人对细节的要求）：
